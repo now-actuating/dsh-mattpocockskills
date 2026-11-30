@@ -11,6 +11,7 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 - For a choice question, put the recommended option first and append `(Recommended)` to its label. For a free-text question, omit `options` and include your recommendation in the question text.
 - Wait for the tool's answers before starting the next round.
 - If the user skips a question, leave the decision unresolved. Do not ask it again or treat the skip as agreement.
+- If an answer asks what a question means instead of deciding it, leave that decision unresolved. Explain the question in chat, using the round's other answers as context, and end the turn without calling `ask_user_question`. Ask the clarified question again in the next round, reworded to match the explanation.
 
 When a question can be answered with yes or no, word it so "yes" accepts your recommended answer.
 

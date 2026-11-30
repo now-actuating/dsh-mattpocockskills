@@ -28,7 +28,7 @@ The skill rests on three ideas.
 
 The **design tree** is the model of the subject: decisions with decisions hanging off them. The **frontier** is the set of decisions whose prerequisites are all settled: the only questions the agent can ask yet. A **round** presents one frontier and waits for your responses before moving on.
 
-In this DeepSeek Harness fork, each round appears in the native question panel (`ask_user_question`) rather than as a numbered chat message. For a choice, the recommended answer is listed first and marked `(Recommended)`. For a free-text question, the recommendation is part of the prompt. Skipping a question leaves that decision unresolved; it does not accept the recommendation.
+In this DeepSeek Harness fork, each round appears in the native question panel (`ask_user_question`) rather than as a numbered chat message. For a choice, the recommended answer is listed first and marked `(Recommended)`. For a free-text question, the recommendation is part of the prompt. Skipping a question leaves that decision unresolved; it does not accept the recommendation. If your answer asks what a question means, the decision also stays unresolved: the agent explains the question in chat and ends its turn without opening the panel, so you can read the explanation first. The reworded question comes back in the next round.
 
 The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you. The round does not wait for that research; only the questions that depend on it wait. Decisions are yours, and the agent must wait for them. An agent running `grilling` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
 
@@ -80,6 +80,7 @@ This is a real bug, still unfixed, and users report it across [harnesses](https:
 
 - The DSH question panel shows the whole round at once, with a recommendation for each question.
 - Nothing in a round needs another question in the same round answered first.
+- When you answer a question with "what does this mean?", the agent explains it in chat and asks it again only in the next round, not in the same turn.
 - Later rounds ask things the first round could not have asked.
 - It goes and looks facts up (reading files, dispatching a sub-agent) rather than asking you something it could have found out.
 - Research running in the background does not stall the round; only the questions that depend on it wait.
