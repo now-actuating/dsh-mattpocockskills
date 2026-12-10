@@ -16,6 +16,7 @@ Reach for it when the build is too big for one agent [session](https://www.aiher
 | Decided, and the work fits one [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) | [implement](https://aihero.dev/skills-implement): skip the spec |
 | Decided, and the work spans several sessions | `/to-spec`, then [to-tickets](https://aihero.dev/skills-to-tickets) |
 | A [wayfinder](https://aihero.dev/skills-wayfinder) map has cleared | `/to-spec #<map_issue>` |
+| You grilled an idea logged with [log-issue](https://github.com/now-actuating/dsh-mattpocockskills/blob/main/docs/engineering/log-issue.md) | `/to-spec`: it rewrites that issue in place |
 
 ## Prerequisites
 
@@ -34,6 +35,9 @@ Before it writes anything, `to-spec` sketches the **seams** where the feature wi
 Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 
 ## Common questions
+
+**I logged this idea earlier as an issue. Will I end up with two issues?**
+No. When the conversation works from an issue that [log-issue](https://github.com/now-actuating/dsh-mattpocockskills/blob/main/docs/engineering/log-issue.md) filed, `to-spec` replaces that issue's title and body with the spec, swaps `needs-triage` for `ready-for-agent`, and keeps its category label. Any other issue you started from is left alone and the spec is filed as a new issue, as before.
 
 **Where did `/to-prd` go?**
 It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, and the old `to-prd` slug no longer works, so reinstall under the new name. The old vocabulary is replaced by the pair *spec* and *tickets*. The spec is the destination and the decisions that fix it. The [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) are the steps that get there. If you change direction, delete the unfinished tickets and keep the spec.
@@ -78,4 +82,4 @@ A tracker issue may not return a very large spec in full, and there is no local 
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Upstream, [grill-with-docs](https://aihero.dev/skills-grill-with-docs) makes the decisions that this skill only records, and a finished [wayfinder](https://aihero.dev/skills-wayfinder) map joins the chain here. Downstream, [to-tickets](https://aihero.dev/skills-to-tickets) cuts the spec into tracer-bullet tickets for [implement](https://aihero.dev/skills-implement) to build. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+Upstream, [grill-with-docs](https://aihero.dev/skills-grill-with-docs) makes the decisions that this skill only records, and a finished [wayfinder](https://aihero.dev/skills-wayfinder) map joins the chain here. An idea parked with [log-issue](https://github.com/now-actuating/dsh-mattpocockskills/blob/main/docs/engineering/log-issue.md) is the one case where this skill edits an existing issue instead of filing one. Downstream, [to-tickets](https://aihero.dev/skills-to-tickets) cuts the spec into tracer-bullet tickets for [implement](https://aihero.dev/skills-implement) to build. When you're unsure which skill or flow fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.

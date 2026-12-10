@@ -17,6 +17,9 @@ A **flow** is a path through the skills. Most paths run along one **main flow**,
 The route most work travels. You have an idea and want it built.
 
 1. **`/skills-grill-with-docs`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `/skills-grill-me` instead, covered under Standalone. Both run the same `/skills-grilling` primitive; `grill-with-docs` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)
+
+   **Not ready to grill yet?** **`/skills-log-issue`** logs the idea as an issue already in the spec's shape. When you come back, `/skills-grill-with-docs <repo> #<n>` picks it up, and `/skills-to-spec` rewrites that same issue instead of filing a new one, so one idea stays one issue.
+
 2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/skills-handoff`** in both directions (a prototype lives in its own directory, which is exactly what `/skills-handoff` is for; see Phase boundaries):
    - **`/skills-handoff`** out, then open a fresh session against that file,
    - **`/skills-prototype`** to answer the question with throwaway code,
@@ -46,6 +49,7 @@ A starting situation that generates work, then merges onto the main flow.
 - **Bugs and requests piling up** → **`/skills-triage`**. It moves issues through triage roles and produces agent-ready issues, which **`/skills-implement`** later picks up.
 
   Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/skills-to-tickets` produced are already agent-ready, so **don't triage them**.
+  Ideas you logged with `/skills-log-issue` are yours too: take them to `/skills-grill-with-docs`, not triage.
 
 - **Something's broken** → **`/skills-diagnosing-bugs`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/skills-retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, that's a job for **`/skills-improve-codebase-architecture`**.
 
@@ -114,4 +118,3 @@ The skillset must stay named `skills`: every `skills-` call name depends on it.
 ### Starting to work across several repositories
 
 **`/skills-setup-home-repo`** builds the home repo in the first place: run it from the folder that holds your repositories when you start working across more than one. It surveys them, moves shared and duplicate skills and docs into one home repo, and writes the `## Other Repos` list in its `AGENTS.md`, the exact list `/skills-target-repo` reads. It runs again in update mode when repositories come and go. It ends by offering **`/skills-setup-matt-pocock-skills`**, first for the home repo (cross-repository specs and issues live there) and then for each repository that has no `docs/agents/` yet.
-

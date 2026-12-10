@@ -1,0 +1,5 @@
+interface:
+  display_name: "Log Issue"
+  short_description: "Log an idea as an issue for later grilling"
+policy:
+  allow_implicit_invocation: false

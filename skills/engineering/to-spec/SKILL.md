@@ -18,7 +18,10 @@ The issue tracker and triage label vocabulary should have been provided to you, 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it:
+
+   - **From a logged idea**: when the conversation works from an existing issue whose Further Notes end with the "Logged idea, not yet grilled" line (filed by `/skills-log-issue`), rewrite that issue in place instead of filing a new one. Replace its title and body with the spec, leaving out the logged-idea line, swap the `needs-triage` state role for `ready-for-agent`, and keep its category label. The tracker's edit history keeps the logged version.
+   - **Otherwise**: publish it to the project issue tracker as a new issue. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 
